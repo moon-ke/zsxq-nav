@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知识星球导航 · 工具与资源大全</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23F0B429'/><circle cx='35' cy='40' r='8' fill='%230F1419'/><circle cx='65' cy='35' r='5' fill='%230F1419'/><circle cx='55' cy='65' r='6' fill='%230F1419'/></svg>">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root {
+    --bg: #0F1419;
+    --bg-card: #1A2030;
+    --bg-card-hover: #222B3D;
+    --border: #2A3348;
+    --accent: #F0B429;
+    --accent-dim: rgba(240, 180, 41, 0.12);
+    --text: #E8EAF0;
+    --text-secondary: #8B95A5;
+    --text-muted: #5A6478;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  /* 背景装饰 */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(240,180,41,0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -300px; left: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(240,180,41,0.04) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+  /* ===== 顶部导航 ===== */
+  header {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .logo-icon {
+    width: 32px; height: 32px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-icon svg { width: 18px; height: 18px; }
+  .search-box {
+    flex: 1;
+    max-width: 420px;
+    position: relative;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 10px 16px 10px 42px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-box input::placeholder { color: var(--text-muted); }
+  .search-box input:focus { border-color: var(--accent); }
+  .search-box svg {
+    position: absolute;
+    left: 14px; top: 50%;
+    transform: translateY(-50%);
+    width: 18px; height: 18px;
+    color: var(--text-muted);
+  }
+  /* ===== Hero ===== */
+  .hero {
+    padding: 64px 0 40px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1.3;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .hero h1 .highlight {
+    color: var(--accent);
+  }
+  .hero p {
+    color: var(--text-secondary);
+    font-size: 16px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 32px;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  /* ===== 分类标签 ===== */
+  .categories {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 0 32px;
+  }
+  .cat-tab {
+    padding: 8px 18px;
+    border-radius: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .cat-tab:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+  .cat-tab.active {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  /* ===== 卡片网格 ===== */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding-bottom: 48px;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.25s;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .card-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .card-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .card-tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    margin-top: auto;
+    align-self: flex-start;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 60px 0;
+    color: var(--text-muted);
+    font-size: 14px;
+    grid-column: 1 / -1;
+  }
+  /* ===== 底部 ===== */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+  footer a {
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+  /* ===== 响应式 ===== */
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 32px; }
+  }
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+    .header-inner { flex-direction: column; align-items: stretch; }
+    .search-box { max-width: 100%; }
+    .hero { padding: 40px 0 24px; }
+    .hero h1 { font-size: 26px; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <span class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0F1419" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </span>
+        知识星球导航
+      </a>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="搜索工具、资源、平台..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>知识星球<span class="highlight">工具与资源</span>导航</h1>
+    <p>精选知识星球创作者常用工具、运营攻略与相似平台，一站直达，高效运营你的付费社群。</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num" id="statTotal">0</div>
+        <div class="stat-label">收录资源</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="statCats">0</div>
+        <div class="stat-label">分类栏目</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">永久</div>
+        <div class="stat-label">免费托管</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="categories" id="catTabs"></div>
+  <div class="grid" id="cardGrid"></div>
+</div>
+
+<footer>
+  <div class="container">
+    <p>知识星球.top · 本站为独立导航站，与知识星球官方无关 · Powered by GitHub Pages</p>
+  </div>
+</footer>
+
+<script>
+// ===== 导航数据（可自行编辑增删） =====
+const LINKS = [
+  // 官方入口
+  { title: '知识星球官网', desc: '知识星球官方网站，创作者与用户入口', url: 'https://zsxq.com', cat: '官方入口', icon: 'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5', color: '#F0B429' },
+  { title: '创作者中心', desc: '星球创作者后台，管理成员、内容与数据', url: 'https://mp.zsxq.com', cat: '官方入口', icon: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75', color: '#4ECDC4' },
+  { title: 'App 下载', desc: 'iOS / Android 客户端下载入口', url: 'https://www.zsxq.com/download', cat: '官方入口', icon: 'M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.586 7.586', color: '#FF6B6B' },
+  { title: '微信小程序', desc: '微信内搜索「知识星球」即可使用', url: '#', cat: '官方入口', icon: 'M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z', color: '#07C160' },
+
+  // 运营辅助
+  { title: '星球数据观测', desc: '查看星球排行榜、活跃数据与趋势分析', url: '#', cat: '运营辅助', icon: 'M3 3v18h18M18 17V9M13 17V5M8 17v-3', color: '#6C5CE7' },
+  { title: '内容排版工具', desc: 'Markdown 排版美化，一键生成精美的星球图文', url: '#', cat: '运营辅助', icon: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6M16 13H8M16 17H8M10 9H8', color: '#0984E3' },
+  { title: '自动回复设置', desc: '新成员入群欢迎语、关键词回复配置指南', url: '#', cat: '运营辅助', icon: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z', color: '#00B894' },
+  { title: '多星球管理', desc: '同时运营多个星球的技巧与批量管理方法', url: '#', cat: '运营辅助', icon: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M23 21v-2a4 4 0 0 0-3-3.87M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', color: '#E17055' },
+
+  // 学习资源
+  { title: '新手指南', desc: '从零开始创建星球、设置定价、吸引首批成员', url: '#', cat: '学习资源', icon: 'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z', color: '#FDCB6E' },
+  { title: '涨粉攻略', desc: '如何通过外部引流、裂变活动快速扩大星球规模', url: '#', cat: '学习资源', icon: 'M23 6l-9.5 9.5-5-5L1 18M17 6h6v6', color: '#E84393' },
+  { title: '变现方法论', desc: '星球定价策略、续费提升、增值服务设计', url: '#', cat: '学习资源', icon: 'M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6', color: '#00CEC9' },
+  { title: '内容创作', desc: '高质量星球内容选题、日更技巧与交付节奏', url: '#', cat: '学习资源', icon: 'M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.586 7.586', color: '#A29BFE' },
+
+  // 相似平台
+  { title: '小报童', desc: '字节旗下付费订阅平台，适合 Newsletter 创作者', url: 'https://xiaobot.net', cat: '相似平台', icon: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z', color: '#00B894' },
+  { title: '生财有术', desc: '知名付费社群，创业与副业交流圈子', url: 'https://www.shengcaiyoushu.com', cat: '相似平台', icon: 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z', color: '#D63031' },
+  { title: '知识星球学院', desc: '官方创作者学院，运营课程与案例分享', url: '#', cat: '相似平台', icon: 'M22 10v6M2 10l10-5 10 5-10 5z M6 12v5c3 3 9 3 12 0v-5', color: '#0984E3' },
+  { title: '微信群', desc: '微信社群运营工具与机器人服务推荐', url: '#', cat: '相似平台', icon: 'M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z', color: '#07C160' },
+];
+
+// ===== 状态 =====
+let currentCat = '全部';
+let searchQuery = '';
+
+// ===== 渲染分类标签 =====
+function renderCats() {
+  const cats = ['全部', ...new Set(LINKS.map(l => l.cat))];
+  const container = document.getElementById('catTabs');
+  container.innerHTML = cats.map(cat =>
+    `<button class="cat-tab ${cat === currentCat ? 'active' : ''}" data-cat="${cat}">${cat}</button>`
+  ).join('');
+  container.querySelectorAll('.cat-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentCat = btn.dataset.cat;
+      renderCats();
+      renderCards();
+    });
+  });
+  document.getElementById('statCats').textContent = cats.length - 1;
+}
+
+// ===== 渲染卡片 =====
+function renderCards() {
+  const grid = document.getElementById('cardGrid');
+  const filtered = LINKS.filter(link => {
+    const matchCat = currentCat === '全部' || link.cat === currentCat;
+    const matchSearch = !searchQuery ||
+      link.title.toLowerCase().includes(searchQuery) ||
+      link.desc.toLowerCase().includes(searchQuery) ||
+      link.cat.toLowerCase().includes(searchQuery);
+    return matchCat && matchSearch;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="empty-state">没有找到匹配的资源，换个关键词试试</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(link => `
+    <a class="card" href="${link.url}" ${link.url === '#' ? 'onclick="return false"' : 'target="_blank" rel="noopener"'}>
+      <div class="card-top">
+        <div class="card-icon" style="background:${link.color}22;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${link.color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="${link.icon}"/>
+          </svg>
+        </div>
+        <div class="card-title">${link.title}</div>
+      </div>
+      <div class="card-desc">${link.desc}</div>
+      <span class="card-tag">${link.cat}</span>
+    </a>
+  `).join('');
+}
+
+// ===== 搜索 =====
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  searchQuery = e.target.value.trim().toLowerCase();
+  renderCards();
+});
+
+// ===== 初始化 =====
+document.getElementById('statTotal').textContent = LINKS.length;
+renderCats();
+renderCards();
+</script>
+</body>
+</html>
