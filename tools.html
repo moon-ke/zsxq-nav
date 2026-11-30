@@ -297,6 +297,21 @@
   }
   .cat:hover .cat-go svg { transform: translateX(4px); }
 
+  /* ===== 顶部通栏分类（Adobe 全家桶） ===== */
+  .cat-wide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    padding: 28px 30px;
+  }
+  .cat-wide .cat-top { margin-bottom: 0; flex-shrink: 0; min-width: 210px; }
+  .cat-wide .cat-desc { flex: 1; }
+  .cat-wide .cat-go { margin-top: 0; flex-shrink: 0; padding: 8px 14px; border-radius: 8px; background: color-mix(in srgb, var(--c1) 12%, transparent); border: 1px solid color-mix(in srgb, var(--c1) 28%, transparent); }
+  .cat-wide .cat-icon { width: 46px; height: 46px; border-radius: 12px; }
+  .cat-wide .cat-icon svg { width: 23px; height: 23px; }
+  .cat-wide .cat-name { font-size: 21px; }
+
   /* ===== 底部提示 ===== */
   .tip {
     margin-top: 26px;
@@ -327,6 +342,14 @@
     .cats { grid-template-columns: 1fr; gap: 13px; }
     .cat { padding: 22px 22px 18px; }
     .cat-name { font-size: 17.5px; }
+    .cat-wide {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 24px 22px 22px;
+    }
+    .cat-wide .cat-top { min-width: 0; }
+    .cat-wide .cat-go { margin-top: 2px; }
   }
   @media (max-width: 480px) {
     .container { padding: 0 20px; }
@@ -383,10 +406,27 @@
 
     <div class="page-head">
       <h1 class="page-title">AI 黑科技工具库</h1>
-      <p class="lead">按用途分成八类，每类一个资源包。不想一页页翻工具大全，就直接从你要用的场景进。</p>
+      <p class="lead">Adobe 全家桶单独置顶，其余按用途分成八类，每类一个资源包。不想一页页翻工具大全，就直接从你要用的场景进。</p>
     </div>
 
     <div class="cats">
+      <a class="cat cat-wide" href="#" data-cat="0">
+        <div class="cat-top">
+          <span class="cat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7.5L12 3l9 4.5v9L12 21 3 16.5z"/>
+              <path d="M3 7.5l9 4.5 9-4.5"/>
+              <path d="M12 12v9"/>
+            </svg>
+          </span>
+          <span class="cat-name">Adobe 全家桶</span>
+        </div>
+        <p class="cat-desc">PS、PR、AE、AI、Acrobat、Lightroom 等全套软件，装机包、版本与安装说明一次配齐。</p>
+        <span class="cat-go">打开资源
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </a>
+
       <a class="cat" href="#" data-cat="1">
         <div class="cat-top">
           <span class="cat-icon">
@@ -559,6 +599,7 @@
 
   // ===== 八个分类的网盘地址（拿到链接后填在这里） =====
   var CAT_URLS = {
+    0: '',   // Adobe 全家桶
     1: '',   // AI 对话与写作
     2: '',   // AI 绘图与设计
     3: '',   // AI 视频与音频
