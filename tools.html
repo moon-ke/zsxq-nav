@@ -21,6 +21,7 @@
     --glow-b: rgba(169, 139, 255, .06);
     --glow-opacity: .5;
     --mark-icon: #0A0E13;
+    --badge-text: #0A0E13;
 
     --c1: #F5B339;
     --c2: #45D9B8;
@@ -39,6 +40,7 @@
     --glow-b: rgba(114, 80, 224, .06);
     --glow-opacity: .55;
     --mark-icon: #FFFFFF;
+    --badge-text: #FFFFFF;
 
     --c1: #B87A05;
     --c2: #0B8F79;
@@ -312,6 +314,28 @@
   .cat-wide .cat-icon svg { width: 23px; height: 23px; }
   .cat-wide .cat-name { font-size: 21px; }
 
+  /* ===== 置顶汇总入口 ===== */
+  .cat-hero {
+    background: color-mix(in srgb, var(--c1) 9%, var(--bg-card));
+    border-color: color-mix(in srgb, var(--c1) 40%, transparent);
+  }
+  .cat-hero:hover {
+    background: color-mix(in srgb, var(--c1) 13%, var(--bg-card));
+    border-color: var(--c1);
+  }
+  .cat-hero .cat-name { display: flex; align-items: center; gap: 9px; }
+  .hero-badge {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .6px;
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: var(--c1);
+    color: var(--badge-text);
+    line-height: 1.5;
+  }
+
   /* ===== 底部提示 ===== */
   .tip {
     margin-top: 26px;
@@ -406,10 +430,28 @@
 
     <div class="page-head">
       <h1 class="page-title">AI 黑科技工具库</h1>
-      <p class="lead">Adobe 全家桶单独置顶，其余按用途分成八类，每类一个资源包。不想一页页翻工具大全，就直接从你要用的场景进。</p>
+      <p class="lead">最上面是全部分类的打包合集，下面 Adobe 全家桶和八类资源各自独立。想一次拿全就进汇总，只想补某一类就点对应分类。</p>
     </div>
 
     <div class="cats">
+      <a class="cat cat-wide cat-hero" href="#" data-cat="all">
+        <div class="cat-top">
+          <span class="cat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="7" width="18" height="13" rx="2"/>
+              <path d="M3 12h18"/>
+              <path d="M12 7v13"/>
+              <path d="M12 7c-1.6-2.8-5.4-2.8-5.4 0M12 7c1.6-2.8 5.4-2.8 5.4 0"/>
+            </svg>
+          </span>
+          <span class="cat-name">全部资源汇总<span class="hero-badge">打包</span></span>
+        </div>
+        <p class="cat-desc">九个分类的网盘链接全打包在一条合集里，不想一个个点，直接从这个总入口拿。</p>
+        <span class="cat-go">一键获取
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </a>
+
       <a class="cat cat-wide" href="#" data-cat="0">
         <div class="cat-top">
           <span class="cat-icon">
@@ -599,6 +641,7 @@
 
   // ===== 八个分类的网盘地址（拿到链接后填在这里） =====
   var CAT_URLS = {
+    all: '',  // 全部资源汇总
     0: '',   // Adobe 全家桶
     1: '',   // AI 对话与写作
     2: '',   // AI 绘图与设计
