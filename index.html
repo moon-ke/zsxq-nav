@@ -154,6 +154,41 @@
     gap: 14px;
   }
 
+  /* 访问统计 */
+  .visits {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 9px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-3);
+    white-space: nowrap;
+    letter-spacing: .3px;
+    transition: background-color .3s ease, border-color .3s ease;
+  }
+  .visits[hidden] { display: none; }
+  .visits svg {
+    width: 14px; height: 14px;
+    stroke: currentColor;
+    flex-shrink: 0;
+    opacity: .7;
+  }
+  .visits b {
+    font-weight: 600;
+    color: var(--text-2);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+  .v-sep {
+    width: 1px; height: 12px;
+    background: var(--border);
+    flex-shrink: 0;
+  }
+
   /* 主题切换按钮 */
   .theme-toggle {
     width: 34px; height: 34px;
@@ -411,6 +446,10 @@
     .entries-section { padding: 0 20px; }
     .domain { display: none; }
     main { padding: 24px 0; }
+    .header-right { gap: 8px; }
+    .visits { gap: 5px; padding: 0 8px; font-size: 10.5px; height: 31px; }
+    .visits svg { width: 12px; height: 12px; }
+    .v-sep { height: 9px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -437,6 +476,15 @@
       </a>
       <div class="header-right">
         <span class="domain">知识星球.top</span>
+        <div class="visits" id="visits" title="访问统计" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span>总 <b id="vTotal">—</b></span>
+          <span class="v-sep"></span>
+          <span>今日 <b id="vToday">—</b></span>
+        </div>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深浅配色" title="切换深浅配色">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4.4"/>
@@ -584,6 +632,64 @@
         btn.setAttribute('aria-label', next === 'light' ? '切换到深色' : '切换到浅色');
       });
     }
+  })();
+
+  // ===== 访问统计：总访客 / 今日访客 =====
+  // 用 abacus 公共计数器（免注册）。同一浏览器只计一次总访，每天只计一次今日。
+  (function () {
+    var NS = 'zsxq-kiv222af3cv90a-hits';
+    var API = 'https://abacus.jasoncameron.dev/';
+    var box = document.getElementById('visits');
+    var elTotal = document.getElementById('vTotal');
+    var elToday = document.getElementById('vToday');
+    if (!box || !elTotal || !elToday) return;
+
+    var d = new Date();
+    var dayKey = 'd-' + d.getFullYear()
+      + ('0' + (d.getMonth() + 1)).slice(-2)
+      + ('0' + d.getDate()).slice(-2);
+
+    function seen(key, val) {
+      try { return localStorage.getItem(key) === val; } catch (e) { return false; }
+    }
+    function mark(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
+    function fmt(n) {
+      return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+    function call(mode, key) {
+      return fetch(API + mode + '/' + NS + '/' + key, { cache: 'no-store' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('bad');
+          return r.json();
+        })
+        .then(function (j) {
+          if (typeof j.value !== 'number') throw new Error('bad');
+          return j.value;
+        });
+    }
+
+    // already=true 时只读不计数；读失败（键还没建过）就改成 hit 建键
+    function sync(key, flagKey, flagVal, el) {
+      var already = seen(flagKey, flagVal);
+      var first = already ? call('get', key) : call('hit', key);
+      return first
+        .catch(function () { return call('hit', key); })
+        .then(function (v) {
+          if (!already) mark(flagKey, flagVal);
+          el.textContent = fmt(v);
+          return true;
+        })
+        .catch(function () { return false; });
+    }
+
+    Promise.all([
+      sync('total', 'zsxq-v-init', '1', elTotal),
+      sync(dayKey, 'zsxq-v-day', dayKey, elToday)
+    ]).then(function (res) {
+      if (res[0] || res[1]) box.hidden = false;
+    });
   })();
 
   // ===== 四个入口的跳转地址 =====
